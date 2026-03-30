@@ -8,6 +8,9 @@ class Program
         int n = InputModule.ReadInt("Введите число: ");
         int[] arr = InputModule.ReadArray("Введите массив (5 чисел): ", 5);
 
-        Console.WriteLine("Данные введены. Ждём обработки...");
+        if (ValidationModule.IsValidNumber(n, 1, 100) && ValidationModule.IsValidArray(arr))
+            ProcessingModule.PrintResults(n, arr);
+        else
+            Console.WriteLine("Ошибка ввода данных");
     }
 }
